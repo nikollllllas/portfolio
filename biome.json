@@ -6,7 +6,12 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!src/routeTree.gen.ts"]
+    "includes": [
+      "**",
+      "!src/routeTree.gen.ts",
+      "!public/mocks",
+      "!src/mocks.html"
+    ]
   },
   "css": {
     "parser": {
