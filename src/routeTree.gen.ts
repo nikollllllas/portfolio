@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SplatRouteImport } from './routes/$'
 import { Route as EnRouteImport } from './routes/en'
+import { Route as MocksSplatRouteImport } from './routes/mocks.$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +29,44 @@ const EnRoute = EnRouteImport.update({
   path: '/en',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MocksSplatRoute = MocksSplatRouteImport.update({
+  id: '/mocks/$',
+  path: '/mocks/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/en': typeof EnRoute
+  '/mocks/$': typeof MocksSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/en': typeof EnRoute
+  '/mocks/$': typeof MocksSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/en': typeof EnRoute
+  '/mocks/$': typeof MocksSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$' | '/en'
+  fullPaths: '/' | '/$' | '/en' | '/mocks/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$' | '/en'
-  id: '__root__' | '/' | '/$' | '/en'
+  to: '/' | '/$' | '/en' | '/mocks/$'
+  id: '__root__' | '/' | '/$' | '/en' | '/mocks/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SplatRoute: typeof SplatRoute
   EnRoute: typeof EnRoute
+  MocksSplatRoute: typeof MocksSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +92,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mocks/$': {
+      id: '/mocks/$'
+      path: '/mocks/$'
+      fullPath: '/mocks/$'
+      preLoaderRoute: typeof MocksSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +106,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SplatRoute: SplatRoute,
   EnRoute: EnRoute,
+  MocksSplatRoute: MocksSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
