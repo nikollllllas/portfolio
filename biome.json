@@ -10,7 +10,9 @@
       "**",
       "!src/routeTree.gen.ts",
       "!public/mocks",
-      "!src/mocks.html"
+      "!public/terezinha",
+      "!src/mocks.html",
+      "!src/terezinha.html"
     ]
   },
   "css": {

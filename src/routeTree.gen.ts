@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as SplatRouteImport } from './routes/$'
 import { Route as EnRouteImport } from './routes/en'
 import { Route as MocksSplatRouteImport } from './routes/mocks.$'
+import { Route as TerezinhaSplatRouteImport } from './routes/terezinha.$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +35,25 @@ const MocksSplatRoute = MocksSplatRouteImport.update({
   path: '/mocks/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TerezinhaSplatRoute = TerezinhaSplatRouteImport.update({
+  id: '/terezinha/$',
+  path: '/terezinha/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/en': typeof EnRoute
   '/mocks/$': typeof MocksSplatRoute
+  '/terezinha/$': typeof TerezinhaSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/en': typeof EnRoute
   '/mocks/$': typeof MocksSplatRoute
+  '/terezinha/$': typeof TerezinhaSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +61,14 @@ export interface FileRoutesById {
   '/$': typeof SplatRoute
   '/en': typeof EnRoute
   '/mocks/$': typeof MocksSplatRoute
+  '/terezinha/$': typeof TerezinhaSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$' | '/en' | '/mocks/$'
+  fullPaths: '/' | '/$' | '/en' | '/mocks/$' | '/terezinha/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$' | '/en' | '/mocks/$'
-  id: '__root__' | '/' | '/$' | '/en' | '/mocks/$'
+  to: '/' | '/$' | '/en' | '/mocks/$' | '/terezinha/$'
+  id: '__root__' | '/' | '/$' | '/en' | '/mocks/$' | '/terezinha/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +76,7 @@ export interface RootRouteChildren {
   SplatRoute: typeof SplatRoute
   EnRoute: typeof EnRoute
   MocksSplatRoute: typeof MocksSplatRoute
+  TerezinhaSplatRoute: typeof TerezinhaSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +109,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MocksSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/terezinha/$': {
+      id: '/terezinha/$'
+      path: '/terezinha/$'
+      fullPath: '/terezinha/$'
+      preLoaderRoute: typeof TerezinhaSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +124,7 @@ const rootRouteChildren: RootRouteChildren = {
   SplatRoute: SplatRoute,
   EnRoute: EnRoute,
   MocksSplatRoute: MocksSplatRoute,
+  TerezinhaSplatRoute: TerezinhaSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
